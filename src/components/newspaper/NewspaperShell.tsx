@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Newspaper3DViewer } from './Newspaper3DViewer';
 import { NewspaperIndexModal } from './NewspaperIndexModal';
-import { NewspaperSideNav } from './NewspaperSideNav';
 import { soundManager } from '../../utils/sound';
 
 export const TOTAL_SPREADS = 9;
@@ -12,31 +11,7 @@ export const NewspaperShell: React.FC = () => {
   const [isFlipping, setIsFlipping] = useState(false);
   const [flipDirection, setFlipDirection] = useState<'forward' | 'backward' | null>(null);
   const [isIndexOpen, setIsIndexOpen] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(true);
-
-  // Auto-hiding sidebar navigation state
-  const [isNavHovered, setIsNavHovered] = useState(false);
-  const [isNavPinned, setIsNavPinned] = useState(false);
-  const navHoverTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const handleNavMouseEnter = () => {
-    if (navHoverTimeout.current) {
-      clearTimeout(navHoverTimeout.current);
-      navHoverTimeout.current = null;
-    }
-    setIsNavHovered(true);
-  };
-
-  const handleNavMouseLeave = () => {
-    if (navHoverTimeout.current) {
-      clearTimeout(navHoverTimeout.current);
-    }
-    navHoverTimeout.current = setTimeout(() => {
-      setIsNavHovered(false);
-    }, 280);
-  };
-
-  const isNavVisible = isNavHovered || isNavPinned;
+  const [soundEnabled] = useState(true);
 
   const touchStartX = useRef<number | null>(null);
 
@@ -141,61 +116,6 @@ export const NewspaperShell: React.FC = () => {
     >
       {/* Warm Ambient Desk Lamp Vignette */}
       <div className="absolute inset-0 bg-radial from-amber-500/[0.04] via-transparent to-black/85 pointer-events-none"></div>
-
-      {/* Backdrop for pinned navigation on touch devices */}
-      {isNavPinned && (
-        <div
-          className="fixed inset-0 z-35 bg-black/30 backdrop-blur-[1px] transition-opacity"
-          onClick={() => setIsNavPinned(false)}
-        />
-      )}
-
-      {/* SIDEWARDS AUTO-HIDING NAVIGATION DRAWER (Hidden by default, reveals on hover) */}
-      <div
-        className="fixed left-0 top-0 bottom-0 z-40 flex items-center"
-        onMouseEnter={handleNavMouseEnter}
-        onMouseLeave={handleNavMouseLeave}
-      >
-        {/* Invisible Left-Edge Hover Detection Hitbox (No visible elements on the side) */}
-        <div
-          onClick={() => setIsNavPinned(!isNavPinned)}
-          className={`w-6 sm:w-8 h-full cursor-default ${
-            isNavVisible ? 'pointer-events-none' : 'pointer-events-auto'
-          }`}
-          aria-label="Navigation hover trigger"
-        />
-
-        {/* The Sidebar Panel sliding in smoothly */}
-        <div
-          className={`fixed left-2 sm:left-3 top-1/2 -translate-y-1/2 transition-all duration-300 ease-out z-50 ${
-            isNavVisible
-              ? 'translate-x-0 opacity-100 pointer-events-auto'
-              : '-translate-x-[120%] opacity-0 pointer-events-none'
-          }`}
-          onMouseEnter={handleNavMouseEnter}
-          onMouseLeave={handleNavMouseLeave}
-        >
-          <NewspaperSideNav
-            currentSpread={currentSpread}
-            totalSpreads={TOTAL_SPREADS}
-            onNavigateToSpread={(s) => {
-              navigateToSpread(s);
-              setIsNavPinned(false);
-              setIsNavHovered(false);
-            }}
-            onPrevSpread={turnPrev}
-            onNextSpread={turnNext}
-            isFlipping={isFlipping}
-            soundEnabled={soundEnabled}
-            onToggleSound={() => setSoundEnabled(!soundEnabled)}
-            onOpenIndex={() => {
-              setIsIndexOpen(true);
-              setIsNavPinned(false);
-              setIsNavHovered(false);
-            }}
-          />
-        </div>
-      </div>
 
       {/* MAIN BROADSHEET STAGE — REALTIME 3D PHYSICAL VIEWER (Centered & Alone) */}
       <main className="relative z-20 w-full h-full max-h-[calc(100vh-1rem)] flex items-center justify-center">
