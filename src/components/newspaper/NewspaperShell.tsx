@@ -156,19 +156,14 @@ export const NewspaperShell: React.FC = () => {
         onMouseEnter={handleNavMouseEnter}
         onMouseLeave={handleNavMouseLeave}
       >
-        {/* Subtle Hover Trigger Strip & Peek Tab on the left edge */}
+        {/* Invisible Left-Edge Hover Detection Hitbox (No visible elements on the side) */}
         <div
           onClick={() => setIsNavPinned(!isNavPinned)}
-          className={`w-3 sm:w-4 h-full flex items-center justify-start cursor-pointer transition-opacity duration-300 ${
-            isNavVisible ? 'opacity-0 pointer-events-none' : 'opacity-60 hover:opacity-100 pointer-events-auto'
+          className={`w-6 sm:w-8 h-full cursor-default ${
+            isNavVisible ? 'pointer-events-none' : 'pointer-events-auto'
           }`}
-          title="Hover or click to show navigation tools"
-          aria-label="Navigation tools"
-        >
-          <div className="w-2 sm:w-2.5 h-16 bg-[#221a14]/85 hover:bg-[#8C3833] border-r border-y border-[#3d2e23] rounded-r-md flex items-center justify-center shadow-lg transition-colors">
-            <div className="w-0.5 h-8 bg-[#d9c49f]/80 rounded-full" />
-          </div>
-        </div>
+          aria-label="Navigation hover trigger"
+        />
 
         {/* The Sidebar Panel sliding in smoothly */}
         <div
@@ -205,14 +200,6 @@ export const NewspaperShell: React.FC = () => {
       {/* MAIN BROADSHEET STAGE — REALTIME 3D PHYSICAL VIEWER (Centered & Alone) */}
       <main className="relative z-20 w-full h-full max-h-[calc(100vh-1rem)] flex items-center justify-center">
         <div className="relative w-full h-full flex items-center justify-center">
-          {/* Broadsheet Stack Elevation Layers (Bottom Paper Depth) */}
-          <div className="absolute -left-2 top-3 bottom-3 w-2.5 bg-[#eae8e1] rounded-l-xs border-y border-l border-[#221e1a]/40 shadow-xl flex flex-col justify-between overflow-hidden">
-            <div className="h-full w-full bg-[repeating-linear-gradient(to_bottom,#f4f3ef,#f4f3ef_2px,#dedbd2_2px,#dedbd2_3px)] opacity-85"></div>
-          </div>
-          <div className="absolute -right-2 top-3 bottom-3 w-2.5 bg-[#eae8e1] rounded-r-xs border-y border-r border-[#221e1a]/40 shadow-xl flex flex-col justify-between overflow-hidden">
-            <div className="h-full w-full bg-[repeating-linear-gradient(to_bottom,#f4f3ef,#f4f3ef_2px,#dedbd2_2px,#dedbd2_3px)] opacity-85"></div>
-          </div>
-
           {/* REALTIME 3D SPREADING & PAGE-TURNING COMPONENT */}
           <Newspaper3DViewer
             currentSpread={currentSpread}
