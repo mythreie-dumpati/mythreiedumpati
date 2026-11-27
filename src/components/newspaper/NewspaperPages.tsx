@@ -782,19 +782,19 @@ export const Page08Certifications: React.FC = () => {
           <div className="w-[84%] sm:w-[86%] md:w-[88%] max-w-[360px] sm:max-w-[385px] mx-auto grid grid-cols-2 gap-3 sm:gap-3.5 md:gap-4 my-auto pt-2.5 sm:pt-3.5 md:pt-4.5 pb-1 sm:pb-2">
             {/* 1. Cyber Crime and Cyber Forensics Course 87% */}
             <div className="bg-black text-white p-2.5 sm:p-3 md:p-3.5 rounded-none flex flex-col justify-between shadow-xs aspect-[1.75/1] sm:aspect-[1.7/1] min-h-[66px] sm:min-h-[76px] md:min-h-[84px]">
-              <div className="font-sans font-bold text-[10px] sm:text-[11px] md:text-[11.5px] text-white leading-snug">
+              <div className="font-sans font-bold text-[11.5px] sm:text-[12.5px] md:text-[13.5px] text-white leading-snug">
                 <div>Cyber Crime and</div>
                 <div>Cyber Forensics</div>
               </div>
-              <div className="flex justify-between items-baseline font-sans font-bold text-[10px] sm:text-[11px] md:text-[11.5px] text-white mt-auto pt-1">
+              <div className="flex justify-between items-baseline font-sans font-bold text-[11px] sm:text-[12px] md:text-[12.5px] text-white mt-auto pt-1">
                 <span>Course</span>
-                <span className="text-[12px] sm:text-[13px] md:text-[13.5px]">87%</span>
+                <span className="text-[13px] sm:text-[14.5px] md:text-[15.5px]">87%</span>
               </div>
             </div>
 
             {/* 2. Ethical Hacking Awareness Workshop */}
             <div className="bg-black text-white p-2.5 sm:p-3 md:p-3.5 rounded-none flex flex-col justify-center items-center text-center shadow-xs aspect-[1.75/1] sm:aspect-[1.7/1] min-h-[66px] sm:min-h-[76px] md:min-h-[84px]">
-              <div className="font-sans font-bold text-[10px] sm:text-[11px] md:text-[11.5px] text-white leading-snug sm:leading-normal">
+              <div className="font-sans font-bold text-[11.5px] sm:text-[12.5px] md:text-[13.5px] text-white leading-snug sm:leading-normal">
                 <div>Ethical Hacking</div>
                 <div>Awareness</div>
                 <div>Workshop</div>
@@ -803,7 +803,7 @@ export const Page08Certifications: React.FC = () => {
 
             {/* 3. Machine and Deep Learning Techniques Webinar */}
             <div className="bg-black text-white p-2.5 sm:p-3 md:p-3.5 rounded-none flex flex-col justify-center items-center text-center shadow-xs aspect-[1.75/1] sm:aspect-[1.7/1] min-h-[66px] sm:min-h-[76px] md:min-h-[84px]">
-              <div className="font-sans font-bold text-[10px] sm:text-[11px] md:text-[11.5px] text-white leading-snug sm:leading-normal">
+              <div className="font-sans font-bold text-[11.5px] sm:text-[12.5px] md:text-[13.5px] text-white leading-snug sm:leading-normal">
                 <div>Machine and Deep</div>
                 <div>Learning Techniques</div>
                 <div>Webinar</div>
@@ -812,7 +812,7 @@ export const Page08Certifications: React.FC = () => {
 
             {/* 4. Cybersecurity with Ethical Hacking Workshop */}
             <div className="bg-black text-white p-2.5 sm:p-3 md:p-3.5 rounded-none flex flex-col justify-center items-center text-center shadow-xs aspect-[1.75/1] sm:aspect-[1.7/1] min-h-[66px] sm:min-h-[76px] md:min-h-[84px]">
-              <div className="font-sans font-bold text-[10px] sm:text-[11px] md:text-[11.5px] text-white leading-snug sm:leading-normal">
+              <div className="font-sans font-bold text-[11.5px] sm:text-[12.5px] md:text-[13.5px] text-white leading-snug sm:leading-normal">
                 <div>Cybersecurity with</div>
                 <div>Ethical Hacking</div>
                 <div>Workshop</div>
