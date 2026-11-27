@@ -297,7 +297,7 @@ export const Page04Experience: React.FC = () => {
           <NewspaperPageHeader />
 
           {/* Master Heading: professional Experience / Internships */}
-          <div className="flex flex-col items-center justify-center mt-2 sm:mt-3 md:mt-4 mb-1 sm:mb-2 text-center shrink-0">
+          <div className="flex flex-col items-center justify-center pt-2.5 sm:pt-3.5 md:pt-4 mt-1 sm:mt-1.5 mb-1 sm:mb-2 text-center shrink-0">
             <img
               src="/internships_title_vector@2x.png"
               alt="professional Experience — Internships"
@@ -771,7 +771,7 @@ export const Page08Certifications: React.FC = () => {
 
         {/* BOTTOM HALF: CERTIFICATIONS (Centered 2x2 Black Cards with gap between heading and data, pulling cards down) */}
         <div className="flex-1 flex flex-col justify-between pt-2.5 sm:pt-3.5 md:pt-4">
-          <div>
+          <div className="pt-2 sm:pt-2.5 md:pt-3">
             <h2 className="font-garamond font-bold text-2xl sm:text-[26px] md:text-[28px] text-[#111111] leading-none mb-1">
               Certifications
             </h2>
